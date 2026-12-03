@@ -11,3 +11,5 @@
 - [Applied Intelligence Lab: câmera sintética, gestos e produção industrial](applied-intelligence/README.md)
 
 - [Virtual Companion Lab: avatar, voz, preferências e conversa local](virtual-companion/README.md)
+
+- [NEO: entidade virtual, memória SQLite e Q-learning](neo/README.md)
