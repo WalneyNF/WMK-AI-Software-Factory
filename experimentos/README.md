@@ -5,3 +5,5 @@
 - [Commentary Lab: narração por eventos e referências científicas](commentary-lab/README.md)
 
 - [Sports Intelligence: análise de dados do Brasileirão e previsão matemática](sports-intelligence/README.md)
+
+- [Football Commentator: vídeo, anotação, Ollama e narração](football-commentator/README.md)
