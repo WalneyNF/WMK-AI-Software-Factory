@@ -16,3 +16,6 @@ A análise não identifica pessoas reais, não comprova manipulação, autentici
 
 ## Próximos passos
 Alinhamento ORB/RANSAC, SSIM, OCR local, detector de objetos, regiões anotáveis, zoom sincronizado, relatório HTML/PDF e integração com agentes WMK.
+
+## Biblioteca de testes
+Sete pares PNG determinísticos são gerados em exemplos/ no início do servidor (14 imagens). Os seis primeiros são cenas esquemáticas com sete alterações; o último contém desenhos de personagens fictícios com três alterações gráficas. Cada pasta contém gabarito.json. Execute python gerar_exemplos.py para gerar os arquivos sem iniciar o servidor. Selecione um par ou escolha A e B independentemente, inclusive arquivos próprios; inverta os lados e consulte o gabarito do par selecionado. Não é reconhecimento facial nem comparação de identidade entre pessoas reais e retratos falados.
