@@ -52,6 +52,10 @@ Execute COMPILAR-WMK.bat para compilar o Electron em modo de desenvolvimento. O 
 - [Tradução e identidade](wmk/TRADUCAO-E-IDENTIDADE.md)
 - [Documentação original em inglês](https://github.com/w01fb0ss/PiBot/blob/main/README.md)
 
+## Laboratórios experimentais
+
+[WMK Vision Lab](experimentos/visao-digital/README.md): identificação visual com Ollama e comparação de duas imagens com mapa de diferenças, metadados e relatório JSON. Execute `experimentos/visao-digital/INICIAR.bat` para testar sem Electron.
+
 ## Próximos módulos
 
 Monaco local, gerenciamento de projetos, Git worktrees, Kanban, editor de workflows, QA, segurança, Open Artifact e integrações MCP.
