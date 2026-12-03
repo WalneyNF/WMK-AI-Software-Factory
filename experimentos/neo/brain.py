@@ -19,7 +19,10 @@ class Brain:
         q=norm(text).strip(' ?!.')
         if q in ('oi','ola','bom dia','boa tarde','boa noite'):return 'Olá! Podemos explorar o laboratório, estudar ou conversar.'
         for prefix in ('o que e ','quem e ','me fale sobre ','o que voce sabe sobre '):
-            if q.startswith(prefix):q=q[len(prefix):];break
+            if q.startswith(prefix):
+                q=q[len(prefix):]
+                q=re.sub(r'^(uma|um|a|o|as|os) ', '', q)
+                break
         with self.connect() as c:r=c.execute('SELECT value FROM knowledge WHERE key=?',(q,)).fetchone()
         return r[0] if r else None
 # Q-learning em grade 5x5; apenas ambiente virtual.

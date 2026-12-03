@@ -5,7 +5,7 @@ class Tests(unittest.TestCase):
     def test_memory(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'m.db';b=Brain(p);b.teach('Engrenagem','Peça dentada')
-            self.assertEqual(Brain(p).ask('O que é uma engrenagem?'),None)
+            self.assertEqual(Brain(p).ask('O que é uma engrenagem?'),'Peça dentada')
             self.assertEqual(Brain(p).ask('O que é engrenagem?'),'Peça dentada')
             b.teach('Engrenagem','Nova descrição');self.assertEqual(b.ask('engrenagem'),'Nova descrição');b.forget('engrenagem');self.assertIsNone(b.ask('engrenagem'))
     def test_wall(self):self.assertEqual(step((0,1),0),((0,1),-2))
