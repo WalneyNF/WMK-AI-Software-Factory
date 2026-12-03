@@ -19,22 +19,23 @@ if errorlevel 1 goto erro
 set "PATH=%WMK_TOOLS%\node;%PATH%"
 :node_ok
 node --version || goto erro
-call npm.cmd --version || goto erro
-set "PATH=%WMK_TOOLS%\pnpm\node_modules\.bin;%PATH%"
-set "WMK_PNPM_VERSION="
-for /f "delims=" %%V in ('pnpm --version 2^>nul') do set "WMK_PNPM_VERSION=%%V"
-if "%WMK_PNPM_VERSION%"=="12.14.0" goto pronto
-echo [WMK] Instalando pnpm 12.14.0 localmente...
-if not exist "%WMK_TOOLS%\pnpm" mkdir "%WMK_TOOLS%\pnpm"
-call npm.cmd install --prefix "%WMK_TOOLS%\pnpm" --no-audit --no-fund --registry=https://registry.npmjs.org pnpm@12.14.0
+set "PATH=%WMK_TOOLS%\pnpm-bin;%PATH%"
+if exist "%WMK_TOOLS%\pnpm-bin\pnpm.exe" goto verificar
+echo [WMK] Preparando pnpm portatil sem npm install...
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File "%~dp0wmk\preparar-pnpm.ps1"
 if errorlevel 1 goto erro
-set "PATH=%WMK_TOOLS%\pnpm\node_modules\.bin;%PATH%"
+:verificar
 set "WMK_PNPM_VERSION="
-for /f "delims=" %%V in ('pnpm --version 2^>nul') do set "WMK_PNPM_VERSION=%%V"
+for /f "delims=" %%V in ('pnpm --version') do set "WMK_PNPM_VERSION=%%V"
+if "%WMK_PNPM_VERSION%"=="12.14.0" goto pronto
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File "%~dp0wmk\preparar-pnpm.ps1"
+if errorlevel 1 goto erro
+set "WMK_PNPM_VERSION="
+for /f "delims=" %%V in ('pnpm --version') do set "WMK_PNPM_VERSION=%%V"
 if not "%WMK_PNPM_VERSION%"=="12.14.0" goto erro
 :pronto
 echo [WMK] pnpm %WMK_PNPM_VERSION% pronto.
 exit /b 0
 :erro
-echo [WMK] Falha ao preparar Node ou pnpm. Confira a mensagem anterior, internet e espaco em disco.
+echo [WMK] Falha na preparacao. Consulte o erro original acima.
 exit /b 1
