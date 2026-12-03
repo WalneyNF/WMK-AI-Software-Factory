@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/assets/wmk-logo.webp" alt="WMK AI Software Factory" width="192"></p>
+
 # WMK AI Software Factory
 
 **Uma fábrica de software com equipes de inteligência artificial, sob controle humano.**
@@ -19,20 +21,25 @@ Unificar agentes, projetos, código, testes, Git, memória e ferramentas MCP par
 
 ## Instalação e teste Windows
 
-Clone a branch WMK:
+Clone o repositório principal:
 
 ```powershell
-git clone -b wmk/software-factory https://github.com/WalneyNF/WMK-AI-Software-Factory.git
+git clone https://github.com/WalneyNF/WMK-AI-Software-Factory.git
 cd WMK-AI-Software-Factory
-.\DIAGNOSTICO-WMK.bat
-.\INSTALAR-WMK.bat
-.\TESTAR-WMK.bat
-.\INICIAR-WMK.bat
+.\TESTAR-LOCAL-WMK.bat
 ```
 
 Pré-requisitos: Node conforme package.json (a versão indicada em .nvmrc é 26.11.1), pnpm 12.14.0 e espaço livre suficiente. Não use dados de produção nos testes.
 
 Configure Ollama ou Groq em Settings > Models & API keys; veja o [manual WMK](wmk/README.md). Importe a [equipe WMK](wmk/equipe-engenharia.pibot) pela interface de importação de equipes e revise modelos e permissões.
+
+## Teste local com um clique
+
+Execute TESTAR-LOCAL-WMK.bat. Verifica Node e pnpm, sincroniza dependências com o lockfile (reutiliza o cache), valida o catálogo e inicia o servidor Vite/Electron em modo de desenvolvimento com perfil separado. Não instala Node ou pnpm globalmente. Encerre com Ctrl+C.
+
+## GitHub Actions
+
+[Compilação Windows](https://github.com/WalneyNF/WMK-AI-Software-Factory/actions/workflows/wmk-windows.yml). O workflow valida o catálogo e compila Electron, sem publicar releases.
 
 ## Compilação experimental
 
@@ -43,7 +50,7 @@ Execute COMPILAR-WMK.bat para compilar o Electron em modo de desenvolvimento. O 
 - [Roadmap](roadmap.html)
 - [Manual inicial](wmk/README.md)
 - [Tradução e identidade](wmk/TRADUCAO-E-IDENTIDADE.md)
-- [Documentação original em inglês](https://github.com/WalneyNF/WMK-AI-Software-Factory/blob/main/README.md)
+- [Documentação original em inglês](https://github.com/w01fb0ss/PiBot/blob/main/README.md)
 
 ## Próximos módulos
 

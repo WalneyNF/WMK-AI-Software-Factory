@@ -1,0 +1,25 @@
+name: WMK Windows - compilacao
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'wmk/software-factory']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Validar catalogo WMK
+        run: node wmk/validar.mjs
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+      - name: Compilar Electron
+        run: pnpm build
+      - name: Testar renderer
+        run: pnpm --filter @pibot/desktop smoke:renderer
