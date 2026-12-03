@@ -1,0 +1,29 @@
+name: WMK Bootstrap - Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '**-WMK.bat'
+      - 'wmk/preparar-node.ps1'
+      - '.github/workflows/wmk-bootstrap.yml'
+permissions:
+  contents: read
+jobs:
+  bootstrap:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Preparar ferramentas e testar catalogo
+        shell: cmd
+        run: |
+          call PREPARAR-WMK.bat || exit /b 1
+          call pnpm --version || exit /b 1
+          node wmk/validar.mjs || exit /b 1
+      - name: Reutilizar ferramentas
+        shell: cmd
+        run: call PREPARAR-WMK.bat

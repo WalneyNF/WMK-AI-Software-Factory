@@ -5,7 +5,7 @@ Desenvolvimento WMK: Walney Moreira Klein. Base: Pi Bot e seus colaboradores (Ap
 Esta etapa acrescenta um laboratório de configuração e planejamento, não altera o motor original nem instala agentes automaticamente. A interface original ainda está em inglês/chinês.
 
 ## Windows
-Na raiz do clone, execute DIAGNOSTICO-WMK.bat. Instale Node compatível com package.json (preferencialmente a versão de .nvmrc) e pnpm 12.14.0. Execute INSTALAR-WMK.bat e INICIAR-WMK.bat. Os scripts não instalam ferramentas globais nem desabilitam proteções. O perfil WMK usa PIBOT_DATA_DIR separado em %LOCALAPPDATA%.
+Na raiz do clone, execute DIAGNOSTICO-WMK.bat. Execute TESTAR-LOCAL-WMK.bat: ele verifica e instala Node portátil quando necessário e pnpm 12.14.0 localmente em .wmk-tools, sincroniza dependências e inicia Electron. Não altera PATH permanente nem exige ferramentas globais. É necessário internet na primeira instalação e PowerShell disponível. O perfil WMK usa PIBOT_DATA_DIR separado em %LOCALAPPDATA%.
 
 ## Primeiro teste
 1. Abra Settings > Models & API keys. Para Ollama, use o servidor local e escolha um modelo instalado. Para Groq, procure o provedor ou configure Custom com interface OpenAI-compatible e URL https://api.groq.com/openai/v1. Digite a chave somente na interface original. Save & test.

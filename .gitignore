@@ -65,3 +65,5 @@ internal/
 tools/release/role-catalog-site/
 tools/release/firefox-extension.mjs
 tools/release/sync-public.mjs
+
+/.wmk-tools/

@@ -29,13 +29,13 @@ cd WMK-AI-Software-Factory
 .\TESTAR-LOCAL-WMK.bat
 ```
 
-Pré-requisitos: Node conforme package.json (a versão indicada em .nvmrc é 26.11.1), pnpm 12.14.0 e espaço livre suficiente. Não use dados de produção nos testes.
+Pré-requisitos: Windows 64 bits, PowerShell, internet para a primeira instalação e espaço livre suficiente. O BAT prepara Node.js e pnpm automaticamente; se necessário, usa Node portátil de .nvmrc e pnpm 12.14.0 em .wmk-tools. Não use dados de produção nos testes.
 
 Configure Ollama ou Groq em Settings > Models & API keys; veja o [manual WMK](wmk/README.md). Importe a [equipe WMK](wmk/equipe-engenharia.pibot) pela interface de importação de equipes e revise modelos e permissões.
 
 ## Teste local com um clique
 
-Execute TESTAR-LOCAL-WMK.bat. Verifica Node e pnpm, sincroniza dependências com o lockfile (reutiliza o cache), valida o catálogo e inicia o servidor Vite/Electron em modo de desenvolvimento com perfil separado. Não instala Node ou pnpm globalmente. Encerre com Ctrl+C.
+Execute TESTAR-LOCAL-WMK.bat. Prepara Node e pnpm, sincroniza dependências com o lockfile (reutiliza o cache), valida o catálogo e inicia o servidor Vite/Electron em modo de desenvolvimento com perfil separado. Instala ferramentas ausentes localmente em .wmk-tools, sem alterar o PATH permanente nem exigir instalação global. Encerre com Ctrl+C.
 
 ## GitHub Actions
 
