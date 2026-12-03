@@ -26,5 +26,16 @@ class VisionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             compare(a,a,0)
 
+class FixtureTests(unittest.TestCase):
+    def test_seven_pairs(self):
+        from gerar_exemplos import THEMES, scene
+        self.assertEqual(len(THEMES),7)
+        for i in range(7):
+            with self.subTest(pair=i):
+                a,b=scene(i,False),scene(i,True)
+                self.assertEqual(a.size,b.size)
+                self.assertGreater(compare(a,b)["pixels_alterados_pct"],0)
+                self.assertEqual(compare(a,a)["pixels_alterados_pct"],0)
+
 if __name__=="__main__":
     unittest.main()
