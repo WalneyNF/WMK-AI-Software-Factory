@@ -1,4 +1,4 @@
-# WMK GENESIS — NEO 0.2
+# WMK GENESIS — NEO 0.3
 Créditos WMK: Walney Moreira Klein.
 
 Execute INICIAR.bat. Python 3.11+, biblioteca padrão; sem GPU, sem Electron. Opcionalmente selecione Ollama local. O servidor escuta apenas 127.0.0.1 em porta aleatória.
@@ -22,3 +22,6 @@ NEO é software, não possui consciência ou sentimentos reais. Não exige aten�
 
 ## Research Browser 0.2
 Pesquise por assunto na Wikipédia em português ou inglês, usando a API Action MediaWiki. Até cinco introduções em texto simples, com link original e data UTC. Use Revisar para ensinar e clique Ensinar / corrigir para aprovar. A migração SQLite preserva registros existentes e acrescenta fonte e data. O robô recupera a informação por assunto; não verifica sua verdade nem treina pesos. Ao corrigir texto, mantenha a fonte apenas se pertinente ou limpe o vínculo. Trechos Wikipedia sujeitos às condições de atribuição e CC BY-SA aplicáveis; consulte o artigo original e histórico de autores antes de redistribuir. Google abre em aba externa, sem automação. Não há navegador arbitrário embutido, login, execução JavaScript remoto ou envio de páginas ao LLM. A busca precisa de internet; dados da consulta são enviados à Wikimedia. Pesquisa somente após clique explícito. Referência: https://www.mediawiki.org/wiki/API:Search e https://www.mediawiki.org/wiki/Extension:TextExtracts#API .
+
+## Learning Studio 0.3
+Catálogo de fontes públicas com links externos; download manual de CSV UTF-8 com cabeçalho, vírgula, ponto e vírgula ou tabulação. Limites: 2 MB, 20 mil linhas, 100 colunas. Dados sintéticos de produção disponíveis sem internet. Análise de médias, mínimos, máximos, valores ausentes e contagem numérica. Regressão linear simples por mínimos quadrados, treino/teste aleatório 80/20 com semente 42, MAE e baseline de média do treino. Pontos reais e previstos no gráfico. Exporte coeficientes, métricas e hash do CSV. Não há importação de modelo nem treinamento persistente automático; o CSV permanece na sessão. Para séries temporais use divisão cronológica em futura versão; não utilize previsões para decisões críticas sem validação. Verifique licenças e dados pessoais antes de importar. A Wikipedia continua com revisão explícita de trechos e memória SQLite. Catálogo não implica download automático ou licença irrestrita.

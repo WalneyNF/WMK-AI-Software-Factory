@@ -4,6 +4,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Timer
 from brain import Brain,train
 from research import search,source_url
+from datasets import inspect,fit,CATALOG,DEMO
 ROOT=Path(__file__).resolve().parent
 DATA=Path(os.environ.get('WMK_NEO_DATA',str(ROOT/'data')))
 DATA.mkdir(parents=True,exist_ok=True)
@@ -18,6 +19,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.valid():return self.out({'error':'Origem inválida'},403)
         if self.path=='/':return self.out((ROOT/'index.html').read_bytes(),typ='text/html; charset=utf-8')
+        if self.path=='/datasets':return self.out({'catalog':CATALOG,'demo':DEMO})
         if self.path=='/memory':return self.out(brain.all())
         if self.path=='/models':
             try:
@@ -28,8 +30,10 @@ class Handler(BaseHTTPRequestHandler):
         if not self.valid() or self.headers.get('Content-Type','').split(';')[0]!='application/json':return self.out({'error':'Origem ou formato inválido'},403)
         try:
             size=int(self.headers.get('Content-Length','0'))
-            if not 0<size<=32768:raise ValueError('Tamanho inválido')
+            if not 0<size<=(12_500_000 if self.path in ('/dataset/inspect','/dataset/fit') else 32768):raise ValueError('Tamanho inválido')
             d=json.loads(self.rfile.read(size))
+            if self.path=='/dataset/inspect':return self.out(inspect(d['csv']))
+            if self.path=='/dataset/fit':return self.out(fit(d['csv'],d['x'],d['y']))
             if self.path=='/search':return self.out(search(str(d['query']),str(d.get('lang','pt'))))
             if self.path=='/teach':
                 source=str(d.get('source',''));retrieved=str(d.get('retrieved',''))[:80]
