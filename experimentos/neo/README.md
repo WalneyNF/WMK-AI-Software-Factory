@@ -1,4 +1,4 @@
-# WMK GENESIS — NEO 0.1
+# WMK GENESIS — NEO 0.2
 Créditos WMK: Walney Moreira Klein.
 
 Execute INICIAR.bat. Python 3.11+, biblioteca padrão; sem GPU, sem Electron. Opcionalmente selecione Ollama local. O servidor escuta apenas 127.0.0.1 em porta aleatória.
@@ -19,3 +19,6 @@ Corpo 3D articulado, Vosk/Piper offline, openWakeWord opcional com modelo em por
 - https://github.com/WalneyNF/whisper.cpp
 
 NEO é software, não possui consciência ou sentimentos reais. Não exige atenção diária e não substitui relações humanas. Sem acesso arbitrário ao computador.
+
+## Research Browser 0.2
+Pesquise por assunto na Wikipédia em português ou inglês, usando a API Action MediaWiki. Até cinco introduções em texto simples, com link original e data UTC. Use Revisar para ensinar e clique Ensinar / corrigir para aprovar. A migração SQLite preserva registros existentes e acrescenta fonte e data. O robô recupera a informação por assunto; não verifica sua verdade nem treina pesos. Ao corrigir texto, mantenha a fonte apenas se pertinente ou limpe o vínculo. Trechos Wikipedia sujeitos às condições de atribuição e CC BY-SA aplicáveis; consulte o artigo original e histórico de autores antes de redistribuir. Google abre em aba externa, sem automação. Não há navegador arbitrário embutido, login, execução JavaScript remoto ou envio de páginas ao LLM. A busca precisa de internet; dados da consulta são enviados à Wikimedia. Pesquisa somente após clique explícito. Referência: https://www.mediawiki.org/wiki/API:Search e https://www.mediawiki.org/wiki/Extension:TextExtracts#API .

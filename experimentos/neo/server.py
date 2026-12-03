@@ -3,6 +3,7 @@ from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Timer
 from brain import Brain,train
+from research import search,source_url
 ROOT=Path(__file__).resolve().parent
 DATA=Path(os.environ.get('WMK_NEO_DATA',str(ROOT/'data')))
 DATA.mkdir(parents=True,exist_ok=True)
@@ -29,12 +30,16 @@ class Handler(BaseHTTPRequestHandler):
             size=int(self.headers.get('Content-Length','0'))
             if not 0<size<=32768:raise ValueError('Tamanho inválido')
             d=json.loads(self.rfile.read(size))
-            if self.path=='/teach':brain.teach(str(d['key']),str(d['value']));return self.out(brain.all())
+            if self.path=='/search':return self.out(search(str(d['query']),str(d.get('lang','pt'))))
+            if self.path=='/teach':
+                source=str(d.get('source',''));retrieved=str(d.get('retrieved',''))[:80]
+                if source and not source_url(source):raise ValueError('Fonte Wikipedia inválida')
+                brain.teach(str(d['key']),str(d['value']),source,retrieved);return self.out(brain.all())
             if self.path=='/forget':brain.forget(str(d['key']));return self.out(brain.all())
             if self.path=='/train':return self.out(train(d.get('episodes',200)))
             if self.path=='/talk':
-                text=str(d['text'])[:2000];answer=brain.ask(text)
-                if answer:return self.out({'text':answer,'source':'Memória ou regra local'})
+                text=str(d['text'])[:2000];answer=brain.lookup(text)
+                if answer:return self.out(answer)
                 if not d.get('model'):return self.out({'text':'Ainda não conheço esse assunto. Você pode me ensinar na bancada de memória ou selecionar Ollama.','source':'Modo básico'})
                 req=urllib.request.Request('http://127.0.0.1:11434/api/chat',data=json.dumps({'model':str(d['model'])[:120],'stream':False,'options':{'num_predict':180},'messages':[{'role':'system','content':'Você é NEO, personagem virtual de software. Converse em português, seja breve e amigável. Não alegue consciência, sentimentos reais ou ações não executadas. Incentive autonomia e relações humanas. Não peça exclusividade. Não tem ferramentas externas.'},{'role':'user','content':text}]}).encode(),headers={'Content-Type':'application/json'})
                 with urllib.request.urlopen(req,timeout=120) as r:return self.out({'text':json.load(r)['message']['content'],'source':'Ollama local'})
