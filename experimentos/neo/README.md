@@ -25,3 +25,6 @@ Pesquise por assunto na Wikipédia em português ou inglês, usando a API Action
 
 ## Learning Studio 0.3
 Catálogo de fontes públicas com links externos; download manual de CSV UTF-8 com cabeçalho, vírgula, ponto e vírgula ou tabulação. Limites: 2 MB, 20 mil linhas, 100 colunas. Dados sintéticos de produção disponíveis sem internet. Análise de médias, mínimos, máximos, valores ausentes e contagem numérica. Regressão linear simples por mínimos quadrados, treino/teste aleatório 80/20 com semente 42, MAE e baseline de média do treino. Pontos reais e previstos no gráfico. Exporte coeficientes, métricas e hash do CSV. Não há importação de modelo nem treinamento persistente automático; o CSV permanece na sessão. Para séries temporais use divisão cronológica em futura versão; não utilize previsões para decisões críticas sem validação. Verifique licenças e dados pessoais antes de importar. A Wikipedia continua com revisão explícita de trechos e memória SQLite. Catálogo não implica download automático ou licença irrestrita.
+
+## EVA Genesis 0.4 — Escola
+Acesse /school para ensinar, estudar 12 lições, avaliar recuperação e executar práticas. Manual HTML em /manual. Não integra pesos da EVA original; mantém memória NEO e progresso separado. Consulte o manual para limites.
