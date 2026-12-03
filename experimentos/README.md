@@ -7,3 +7,5 @@
 - [Sports Intelligence: análise de dados do Brasileirão e previsão matemática](sports-intelligence/README.md)
 
 - [Football Commentator: vídeo, anotação, Ollama e narração](football-commentator/README.md)
+
+- [Applied Intelligence Lab: câmera sintética, gestos e produção industrial](applied-intelligence/README.md)
