@@ -65,3 +65,6 @@ Monaco local, gerenciamento de projetos, Git worktrees, Kanban, editor de workfl
 Apache-2.0. Preserve [LICENSE](LICENSE), [NOTICE](NOTICE) e avisos de terceiros. Autores originais: Pi Bot e colaboradores. Desenvolvimento e identidade WMK: Walney Moreira Klein.
 
 **Estado:** alpha experimental; compilação, importação nativa e provedores ainda precisam de homologação.
+
+## Espaço em disco
+Execute `ESPACO-WMK.bat` para visualizar unidades, espaço livre e caminhos utilizados. O inicializador direciona TEMP, cache npm e Electron para a pasta do projeto por padrão. Store pnpm e node_modules permanecem no projeto. Para personalizar, copie `WMK-LOCAL-exemplo.bat` para `WMK-LOCAL.bat` e ajuste os caminhos. Os dados WMK existentes continuam no LocalAppData por padrão; não há exclusão ou migração automática. Nenhum limite mínimo artificial é imposto pelo BAT, mas erros reais de gravação continuam sendo reportados.

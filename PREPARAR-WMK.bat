@@ -1,6 +1,8 @@
 @echo off
 rem Sem SETLOCAL: o PATH precisa ser herdado pelo BAT chamador.
 cd /d "%~dp0"
+if not defined WMK_PROJECT call AMBIENTE-WMK.bat
+if errorlevel 1 exit /b 1
 set "WMK_TOOLS=%~dp0.wmk-tools"
 if exist "%WMK_TOOLS%\node\node.exe" set "PATH=%WMK_TOOLS%\node;%PATH%"
 where node >nul 2>&1

@@ -67,3 +67,6 @@ tools/release/firefox-extension.mjs
 tools/release/sync-public.mjs
 
 /.wmk-tools/
+
+/.wmk-cache/
+/WMK-LOCAL.bat
