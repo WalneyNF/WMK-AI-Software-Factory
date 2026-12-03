@@ -3,3 +3,5 @@
 - [Vision Lab: identificação e comparação de imagens](visao-digital/README.md)
 
 - [Commentary Lab: narração por eventos e referências científicas](commentary-lab/README.md)
+
+- [Sports Intelligence: análise de dados do Brasileirão e previsão matemática](sports-intelligence/README.md)
