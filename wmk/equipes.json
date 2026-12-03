@@ -1,0 +1,93 @@
+{
+  "version": "0.1.0-alpha",
+  "schema": "wmk-catalog-v1",
+  "agents": [
+    {
+      "id": "orquestrador",
+      "name": "Orquestrador",
+      "role": "Planejar tarefas, dependências e critérios de aceite; solicitar aprovação."
+    },
+    {
+      "id": "arquiteto",
+      "name": "Arquiteto",
+      "role": "Projetar arquitetura e contratos sem alterar código."
+    },
+    {
+      "id": "backend",
+      "name": "Backend",
+      "role": "Implementar serviços e testes unitários no workspace autorizado."
+    },
+    {
+      "id": "frontend",
+      "name": "Frontend",
+      "role": "Implementar interfaces acessíveis e responsivas."
+    },
+    {
+      "id": "qa",
+      "name": "QA",
+      "role": "Executar testes autorizados e documentar falhas reproduzíveis."
+    },
+    {
+      "id": "seguranca",
+      "name": "Segurança",
+      "role": "Revisar vulnerabilidades sem expor segredos."
+    },
+    {
+      "id": "revisor",
+      "name": "Revisor",
+      "role": "Revisar diffs e devolver alterações para correção."
+    },
+    {
+      "id": "docs",
+      "name": "Documentador",
+      "role": "Criar manuais e exemplos verificáveis."
+    }
+  ],
+  "teams": [
+    {
+      "id": "software",
+      "name": "Engenharia de software",
+      "members": [
+        "orquestrador",
+        "arquiteto",
+        "backend",
+        "frontend",
+        "qa",
+        "seguranca",
+        "revisor",
+        "docs"
+      ]
+    },
+    {
+      "id": "jogos",
+      "name": "Estúdio de jogos",
+      "members": [
+        "orquestrador",
+        "arquiteto",
+        "frontend",
+        "qa",
+        "revisor",
+        "docs"
+      ]
+    }
+  ],
+  "policy": {
+    "automaticPublish": false,
+    "automaticMerge": false,
+    "requireApprovalForWrites": true,
+    "requireApprovalForCommands": true,
+    "requireApprovalForNetwork": true
+  },
+  "providers": [
+    {
+      "id": "ollama",
+      "baseUrl": "http://127.0.0.1:11434",
+      "local": true
+    },
+    {
+      "id": "groq",
+      "baseUrl": "https://api.groq.com/openai/v1",
+      "local": false
+    }
+  ]
+}
