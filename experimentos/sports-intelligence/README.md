@@ -9,7 +9,10 @@ Autor WMK: Walney Moreira Klein.
 
 Os links são referências fornecidas pelo usuário; não reproduzimos os códigos, transcrições ou arquivos dos autores. Não foi verificada a licença de redistribuição do CSV. Use sua própria cópia obtida na fonte.
 
-## Executar
+## Executar com um clique
+Execute `INICIAR.bat`. Ele verifica Python 3.11+, tenta instalar Python 3.12 via winget se ausente, abre uma janela para escolher o CSV e gera/abre relatorio.json no Bloco de Notas. Nenhuma biblioteca externa é necessária. Se winget estiver indisponível, instale Python pelo site oficial. Cancelar a seleção encerra sem erro.
+
+## Executar manualmente
 Python 3.11 ou superior, sem dependências externas. Arraste brasileirao.csv sobre ANALISAR.bat ou execute o BAT e informe o caminho. Gera relatorio.json. TESTAR.bat executa testes unitários. 
 
 ## Resultado da inspeção do CSV fornecido
